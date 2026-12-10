@@ -1,21 +1,26 @@
 package xlsx
 
-import "github.com/xuri/excelize/v2"
+import (
+	"github.com/xuri/excelize/v2"
+	"fmt"
+)
 
-func ReadRows(path, sheet string) ([][]string, error) {
+func ReadRows(path, sheet string) (string, [][]string, error) {
 	book, err := excelize.OpenFile(path)
 	if err != nil {
-		return nil, err
+		return "", nil, err
+	}
+	defer book.Close()
+	if sheet == "" {
+		sheets := book.GetSheetList()
+		if len(sheets) != 1 {
+			return "", nil, fmt.Errorf("нужно указать на явный лист")
+		}
+	}
+	rows, err := book.GetRows(sheet)
+	if err != nil {
+		return "",nil, err
 	}
 
-	rows, readErr := book.GetRows(sheet)
-	if readErr != nil {
-		return nil, readErr
-	}
-
-	closeErr := book.Close()
-	if closeErr != nil {
-		return nil, closeErr
-	}
-	return rows, nil
+	return sheet, rows, nil
 }
