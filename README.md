@@ -1,6 +1,6 @@
 # Excel Importer
 
-cli для импорта данных из Excel в PostgreSQL. Для чтения файлов `.xlsx` используется Excelize, для работы с PostgreSQL использовал pgx.
+CLI для импорта данных из Excel в PostgreSQL. Для чтения файлов `.xlsx` используется Excelize, для работы с PostgreSQL использовал pgx.
 
 ## Как работает
 
