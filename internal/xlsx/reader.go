@@ -13,9 +13,14 @@ func ReadRows(path, sheet string) (string, [][]string, error) {
 	defer book.Close()
 	if sheet == "" {
 		sheets := book.GetSheetList()
-		if len(sheets) != 1 {
-			return "", nil, fmt.Errorf("нужно указать на явный лист")
+		if len(sheets) == 0 {
+			return "", nil, fmt.Errorf("в книге нет листов")
 		}
+		if len(sheets) > 1 {
+			return "", nil, fmt.Errorf("укажите на экспортируемый лист")
+		}
+
+		sheet = sheets[0]
 	}
 	rows, err := book.GetRows(sheet)
 	if err != nil {
